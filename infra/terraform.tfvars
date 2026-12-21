@@ -1,0 +1,1 @@
+github_repo = "SwayamP-24/aws-static-site-cicd"
