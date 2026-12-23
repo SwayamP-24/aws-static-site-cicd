@@ -3,36 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Swayam | Cloud & DevOps Engineer</title>
+  <title>Swayam Parmar | Cloud &amp; DevOps Engineer</title>
+  <meta name="description" content="Portfolio of Swayam Parmar: cloud computing and DevOps, infrastructure management, automation and deployment workflows.">
+  <meta property="og:title" content="Swayam Parmar | Cloud & DevOps Engineer">
+  <meta property="og:description" content="Cloud computing and DevOps portfolio, deployed with Terraform and GitHub Actions on AWS.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Swayam Parmar</h1>
-    <p>Cloud &amp; DevOps Engineer</p>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a href="#top" class="logo">SP<span>.</span></a>
+    <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#project">Project</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header id="top" class="hero">
+    <p class="eyebrow">&gt; hello, world</p>
+    <h1>Swayam <span class="grad">Parmar</span></h1>
+    <p class="role">Cloud &amp; DevOps Engineer</p>
+    <p class="tagline">Infrastructure management, automation and deployment workflows.</p>
+    <div class="cta">
+      <a class="btn primary" href="#project">View project</a>
+      <a class="btn" href="https://github.com/SwayamP-24" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/swayam-parmar642" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
   </header>
+
   <main>
-    <section>
-      <h2>About</h2>
-      <p>I build and automate cloud infrastructure on AWS and Azure, with a Linux, Python and PHP background.</p>
+    <section id="about" class="reveal">
+      <h2><span>01</span> About</h2>
+      <p>Focused on cloud computing and DevOps, with an interest in infrastructure management, automation, and deployment workflows. Continuously developing technical skills through hands-on learning and practical projects.</p>
     </section>
-    <section>
-      <h2>Skills</h2>
-      <ul>
-        <li>AWS (S3, CloudFront, IAM)</li>
-        <li>Azure</li>
-        <li>Linux</li>
-        <li>Python &amp; PHP</li>
-        <li>CI/CD &amp; Terraform</li>
-      </ul>
+
+    <section id="skills" class="reveal">
+      <h2><span>02</span> Skills</h2>
+      <div class="cards">
+        <div class="card"><h3>Cloud</h3><p>AWS (S3, CloudFront, IAM) · Azure</p></div>
+        <div class="card"><h3>Automation</h3><p>Terraform · GitHub Actions · CI/CD</p></div>
+        <div class="card"><h3>Systems</h3><p>Linux fundamentals</p></div>
+        <div class="card"><h3>Programming</h3><p>Python · PHP</p></div>
+      </div>
     </section>
-    <section>
-      <h2>This Project</h2>
-      <p>This site is deployed automatically: GitHub push → GitHub Actions → S3 → CloudFront.</p>
+
+    <section id="project" class="reveal">
+      <h2><span>03</span> Featured project</h2>
+      <h3 class="proj-title">Static Website Hosting &amp; Automated CI/CD on AWS</h3>
+      <p>This very site. Every push to <code>main</code> is built, uploaded to a private versioned S3 bucket and served globally through CloudFront over HTTPS. Infrastructure is defined as code, and deployments authenticate with short-lived OIDC credentials instead of stored keys.</p>
+
+      <ol class="pipeline">
+        <li>Git push</li>
+        <li>GitHub Actions</li>
+        <li>Build</li>
+        <li>S3 (versioned)</li>
+        <li>CloudFront</li>
+      </ol>
+
+      <div class="panel">
+        <div class="panel-head"><span class="dot"></span> Live deployment</div>
+        <dl>
+          <dt>Commit</dt><dd><code>{{COMMIT}}</code></dd>
+          <dt>Built at</dt><dd><code>{{BUILD_TIME}}</code></dd>
+          <dt>Region</dt><dd>us-east-1</dd>
+          <dt>Hosting</dt><dd>S3 (private) + CloudFront (OAC)</dd>
+          <dt>IaC</dt><dd>Terraform</dd>
+          <dt>Auth</dt><dd>GitHub OIDC, no stored keys</dd>
+        </dl>
+      </div>
+
+      <p class="links-row">
+        <a href="https://github.com/SwayamP-24/aws-static-site-cicd" target="_blank" rel="noopener">View source on GitHub &rarr;</a>
+      </p>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2><span>04</span> Contact</h2>
+      <p>Open to internships, learning projects and conversations about cloud and DevOps.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/swayam-parmar642" target="_blank" rel="noopener">Message on LinkedIn</a>
+        <a class="btn" href="https://github.com/SwayamP-24" target="_blank" rel="noopener">See my code</a>
+      </div>
     </section>
   </main>
+
   <footer>
-    Deployed commit <code>{{COMMIT}}</code> · built <code>{{BUILD_TIME}}</code>
+    <p>&copy; <span id="year">2026</span> Swayam Parmar</p>
+    <p class="build">Deployed commit <code>{{COMMIT}}</code> · built <code>{{BUILD_TIME}}</code></p>
   </footer>
 </body>
 </html>
