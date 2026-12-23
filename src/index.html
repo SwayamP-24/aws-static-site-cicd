@@ -67,6 +67,36 @@
         <li>S3 (versioned)</li>
         <li>CloudFront</li>
       </ol>
+            <svg class="diagram" viewBox="0 0 900 320" role="img" aria-label="Architecture: developer pushes to GitHub, GitHub Actions assumes an AWS role via OIDC, syncs to private S3 and invalidates CloudFront; visitors reach the site over HTTPS through CloudFront.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+        </defs>
+        <g font-family="system-ui,Segoe UI,sans-serif" font-size="13" text-anchor="middle" fill="#e6edf3">
+          <!-- row 1 -->
+          <rect x="20" y="40" width="120" height="56" rx="10" fill="#0d1424" stroke="#1c2638"/><text x="80" y="73">Developer</text>
+          <rect x="190" y="40" width="120" height="56" rx="10" fill="#0d1424" stroke="#1c2638"/><text x="250" y="73">GitHub repo</text>
+          <rect x="360" y="40" width="140" height="56" rx="10" fill="#0d1424" stroke="#38bdf8"/><text x="430" y="73">GitHub Actions</text>
+          <rect x="560" y="40" width="170" height="56" rx="10" fill="#0d1424" stroke="#a78bfa"/><text x="645" y="73">AWS IAM role (OIDC)</text>
+          <line x1="140" y1="68" x2="188" y2="68" stroke="#38bdf8" marker-end="url(#ah)"/>
+          <line x1="310" y1="68" x2="358" y2="68" stroke="#38bdf8" marker-end="url(#ah)"/>
+          <line x1="500" y1="68" x2="558" y2="68" stroke="#a78bfa" marker-end="url(#ah)"/>
+          <g fill="#8b98a9" font-size="11"><text x="165" y="60">push</text><text x="335" y="60">trigger</text><text x="529" y="60">token</text></g>
+          <!-- row 2 -->
+          <rect x="20" y="180" width="120" height="56" rx="10" fill="#0d1424" stroke="#1c2638"/><text x="80" y="213">Terraform</text>
+          <rect x="330" y="180" width="170" height="56" rx="10" fill="#0d1424" stroke="#38bdf8"/><text x="415" y="203">S3 bucket</text><text x="415" y="221" fill="#8b98a9" font-size="11">private, versioned</text>
+          <rect x="560" y="180" width="150" height="56" rx="10" fill="#0d1424" stroke="#38bdf8"/><text x="635" y="213">CloudFront</text>
+          <rect x="770" y="180" width="110" height="56" rx="10" fill="#0d1424" stroke="#1c2638"/><text x="825" y="213">Visitor</text>
+          <line x1="415" y1="96" x2="415" y2="178" stroke="#38bdf8" marker-end="url(#ah)"/>
+          <line x1="480" y1="96" x2="600" y2="178" stroke="#38bdf8" marker-end="url(#ah)"/>
+          <line x1="500" y1="208" x2="558" y2="208" stroke="#38bdf8" marker-end="url(#ah)"/>
+          <line x1="710" y1="208" x2="768" y2="208" stroke="#38bdf8" marker-end="url(#ah)"/>
+          <line x1="140" y1="208" x2="328" y2="208" stroke="#8b98a9" stroke-dasharray="4 4" marker-end="url(#ah)"/>
+          <g fill="#8b98a9" font-size="11"><text x="395" y="140" text-anchor="end">sync</text><text x="560" y="130">invalidate</text><text x="529" y="200">OAC</text><text x="739" y="200">HTTPS</text><text x="234" y="200">provisions</text></g>
+          <!-- optional -->
+          <rect x="560" y="262" width="320" height="38" rx="10" fill="none" stroke="#8b98a9" stroke-dasharray="5 4"/><text x="720" y="286" fill="#8b98a9">Route 53 + ACM (optional custom domain)</text>
+          <line x1="635" y1="262" x2="635" y2="238" stroke="#8b98a9" stroke-dasharray="4 4"/>
+        </g>
+      </svg>
 
       <div class="panel">
         <div class="panel-head"><span class="dot"></span> Live deployment</div>
